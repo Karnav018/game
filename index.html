@@ -18,7 +18,10 @@
 
         <!-- UI Layout -->
         <div id="ui-layer">
-            <div id="score-board">Love Collected: <span id="score">0</span></div>
+            <div id="score-board">
+                <div>Love: <span id="score">0</span></div>
+                <div id="lives-display">Lives: <span id="lives">3</span></div>
+            </div>
             <div id="message-display">CATCH THE HEARTS!</div>
         </div>
 
@@ -26,7 +29,7 @@
         <div id="start-screen" class="modal active">
             <div class="modal-content">
                 <h1>Birthday Love! 🎂</h1>
-                <p>Catch the falling hearts and cakes to see my thank you messages!</p>
+                <p>Catch the falling hearts and cakes! Don't let them fall!</p>
                 <button id="start-btn" class="game-btn">Play Now</button>
             </div>
         </div>
@@ -34,10 +37,10 @@
         <!-- Game Over Screen -->
         <div id="game-over-screen" class="modal">
             <div class="modal-content">
-                <h1>YOU WIN! 🎉</h1>
-                <p>You caught all the love!</p>
+                <h1 id="game-over-title">Game Over!</h1>
+                <p>You caught <span id="final-score">0</span> wishes!</p>
                 <div class="final-message">
-                    "Thank you so much for being part of my life. Your wishes mean the world to me!"
+                    "Thank you so much for the love! - Karnav"
                 </div>
                 <button id="restart-btn" class="game-btn">Play Again</button>
             </div>

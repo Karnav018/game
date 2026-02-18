@@ -14,21 +14,23 @@ const emojis = ['🎂', '🎁', '❤️', '🎈', '🎉', '🧁'];
 // DOM Elements
 const gameContainer = document.getElementById('game-container');
 const scoreEl = document.getElementById('score');
+const livesEl = document.getElementById('lives');
 const messageDisplay = document.getElementById('message-display');
 const startScreen = document.getElementById('start-screen');
 const gameOverScreen = document.getElementById('game-over-screen');
+const finalScoreEl = document.getElementById('final-score');
 const startBtn = document.getElementById('start-btn');
 const restartBtn = document.getElementById('restart-btn');
 
 // Game State
 let score = 0;
+let lives = 3;
 let isPlaying = false;
 let gameLoop;
 let spawnLoop;
-const winningScore = 20;
 
 // Config
-const baseFallSpeed = 3;
+let baseFallSpeed = 3;
 const spawnRate = 800; // ms
 
 // Start Game
@@ -37,7 +39,11 @@ restartBtn.addEventListener('click', startGame);
 
 function startGame() {
     score = 0;
+    lives = 3;
+    baseFallSpeed = 3;
     scoreEl.innerText = score;
+    livesEl.innerText = lives;
+
     isPlaying = true;
     startScreen.classList.remove('active');
     gameOverScreen.classList.remove('active');
@@ -63,7 +69,9 @@ function spawnItem() {
     el.style.top = '-60px';
 
     // Custom properties for movement
-    el.dataset.speed = baseFallSpeed + Math.random() * 2;
+    // Increase speed slightly as score goes up
+    const speedMultiplier = 1 + (score / 50);
+    el.dataset.speed = (baseFallSpeed + Math.random() * 2) * speedMultiplier;
     el.dataset.y = -60;
 
     // Interaction
@@ -85,14 +93,30 @@ function updateGame() {
         item.dataset.y = y;
         item.style.top = y + 'px';
 
-        // Check if out of bounds
+        // Check if out of bounds (Missed!)
         if (y > window.innerHeight) {
             item.remove();
+            loseLife();
         }
     });
 
     if (isPlaying) {
         requestAnimationFrame(updateGame);
+    }
+}
+
+function loseLife() {
+    if (!isPlaying) return;
+
+    lives--;
+    livesEl.innerText = lives;
+
+    // Visual feedback for losing life
+    gameContainer.classList.add('shake');
+    setTimeout(() => gameContainer.classList.remove('shake'), 300);
+
+    if (lives <= 0) {
+        endGame();
     }
 }
 
@@ -122,11 +146,6 @@ function catchItem(e, el) {
 
     // Remove item
     el.remove();
-
-    // Check Win
-    if (score >= winningScore) {
-        endGame();
-    }
 }
 
 function createParticles(x, y) {
@@ -151,11 +170,13 @@ function endGame() {
     isPlaying = false;
     clearInterval(spawnLoop);
     cancelAnimationFrame(gameLoop);
+
+    finalScoreEl.innerText = score;
     gameOverScreen.classList.add('active');
 
-    // Confetti shower (simulated with particles)
+    // Confetti shower
     const interval = setInterval(() => {
         if (!gameOverScreen.classList.contains('active')) clearInterval(interval);
         createParticles(Math.random() * window.innerWidth, window.innerHeight);
-    }, 100);
+    }, 200);
 }

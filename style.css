@@ -39,13 +39,19 @@ body {
 }
 
 #score-board {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     color: var(--text-color);
-    background: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.9);
     padding: 10px 20px;
     border-radius: 30px;
-    display: inline-block;
+    display: inline-flex;
+    gap: 20px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+#lives-display {
+    color: var(--primary-color);
+    font-weight: bold;
 }
 
 #message-display {
@@ -101,6 +107,34 @@ body {
     to {
         opacity: 0;
         transform: translateY(-50px);
+    }
+}
+
+.shake {
+    animation: shake 0.3s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
     }
 }
 
